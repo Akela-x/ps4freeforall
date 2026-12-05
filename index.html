@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html manifest="ps4.appcache?v=32t">
+<html manifest="ps4.appcache?v=32u">
 <head>
     <meta charset="utf-8">
     <title>PS4 ВЗЛОМ — Загрузка</title>
@@ -384,11 +384,24 @@
     var exploitLaunched = false;
 
     function switchToLog() {
-        document.getElementById('phase-cache').style.display = 'none';
-        // Прячем эквалайзер-анимацию
-        document.getElementById('anim-zone').style.display = 'none';
-        // Останавливаем анимацию сегментов
+        // Удаляем анимацию сканера из DOM (останавливает CSS-анимации и освобождает память)
         animSegsStop(false);
+        var animZone = document.getElementById('anim-zone');
+        if (animZone) {
+            var beam = document.getElementById('scBeam');
+            var dot  = document.getElementById('scDot');
+            var stat = document.getElementById('scStatus');
+            if (beam) { beam.style.webkitAnimation = 'none'; beam.style.animation = 'none'; }
+            if (dot)  { dot.style.webkitAnimation  = 'none'; dot.style.animation  = 'none'; }
+            if (stat) { stat.style.webkitAnimation = 'none'; stat.style.animation = 'none'; }
+            animZone.parentNode.removeChild(animZone);
+        }
+        // Удаляем блок кеша из DOM
+        var phaseCache = document.getElementById('phase-cache');
+        if (phaseCache) phaseCache.parentNode.removeChild(phaseCache);
+        // Удаляем футер из DOM
+        var footer = document.getElementById('footer-credits');
+        if (footer) footer.parentNode.removeChild(footer);
         // Показываем инфо-блок прошивки
         var fwInfo = document.getElementById('fw-info-block');
         fwInfo.style.display = 'block';
