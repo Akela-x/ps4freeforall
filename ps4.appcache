@@ -1,0 +1,45 @@
+CACHE MANIFEST
+# PS4 WebKit Exploit Host - all chains manifest
+# v32t
+
+CACHE:
+index.html
+style.css
+ran/goldhen.bin
+
+# badhoist (FW 6.72)
+ran/badhoist/index.html
+ran/badhoist/pl_loader.js
+
+# doublefree (FW 5.05-5.07)
+ran/doublefree/index.html
+ran/doublefree/exploit5.js
+ran/doublefree/exploit7_9.js
+ran/doublefree/exploit10.js
+ran/doublefree/1150_1202.js
+ran/doublefree/1250_13.js
+ran/doublefree/1302_1352.js
+ran/doublefree/rpc_worker.js
+ran/doublefree/worker.js
+
+# psfree (FW 6.00-6.71, 7.00-8.99)
+ran/psfree/index.html
+ran/psfree/main.js
+ran/psfree/psfree.js
+ran/psfree/psfree_lapse_shared.js
+ran/psfree/lapse_exploit.js
+ran/psfree/lapse_setup.js
+ran/psfree/672entrypoint.js
+ran/psfree/672kexploit.js
+
+# wobkot (FW 9.00-14.02)
+ran/wobkot/index.html
+ran/wobkot/src/main.js
+ran/wobkot/src/misc.js
+ran/wobkot/src/kernel.js
+ran/wobkot/src/userland.js
+ran/wobkot/src/ps4/impl.js
+ran/wobkot/src/ps4/afterglow.js
+
+NETWORK:
+*
