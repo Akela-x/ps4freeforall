@@ -251,6 +251,21 @@
   .m-alias-arrow { color: var(--muted); }
   .m-alias-src { color: var(--muted); }
 
+  /* алиасы на desktop-карточке */
+  .chain-alias-label {
+    font-size: .62rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: .25rem;
+  }
+  .alias-table { display: flex; flex-direction: column; gap: .2rem; }
+  .alias-row {
+    display: flex; align-items: center; gap: .5rem;
+    font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+  }
+  .alias-fw { font-weight: 700; color: var(--fg); min-width: 3rem; }
+  .alias-arr { color: var(--muted); }
+  .alias-src { color: var(--muted); }
+
   #mobileApp { position: relative; overflow: hidden; }
 </style>
 </head>
@@ -313,6 +328,21 @@
           <div class="chain-section-label">Точка входа</div>
           <div class="chain-url">ran/wobkot/index.html</div>
         </div>
+        <div>
+          <div class="chain-alias-label">Алиасы офсетов (impl_map Proxy)</div>
+          <div class="alias-table">
+            <div class="alias-row"><span class="alias-fw">9.03</span><span class="alias-arr">→</span><span class="alias-src">9.00</span></div>
+            <div class="alias-row"><span class="alias-fw">9.50</span><span class="alias-arr">→</span><span class="alias-src">9.03 → 9.00</span></div>
+            <div class="alias-row"><span class="alias-fw">10.50</span><span class="alias-arr">→</span><span class="alias-src">10.00</span></div>
+            <div class="alias-row"><span class="alias-fw">11.02</span><span class="alias-arr">→</span><span class="alias-src">11.00</span></div>
+            <div class="alias-row"><span class="alias-fw">12.50</span><span class="alias-arr">→</span><span class="alias-src">12.00</span></div>
+            <div class="alias-row"><span class="alias-fw">13.02</span><span class="alias-arr">→</span><span class="alias-src">13.00</span></div>
+            <div class="alias-row"><span class="alias-fw">13.50</span><span class="alias-arr">→</span><span class="alias-src">13.02 → 13.00</span></div>
+            <div class="alias-row"><span class="alias-fw">13.52</span><span class="alias-arr">→</span><span class="alias-src">13.50 → 13.00</span></div>
+            <div class="alias-row"><span class="alias-fw">14.02</span><span class="alias-arr">→</span><span class="alias-src">14.00</span></div>
+          </div>
+        </div>
+        <div class="note">Proxy ищет офсет вниз по minor до нахождения</div>
       </div>
 
     </div>
@@ -411,7 +441,19 @@ var CHAINS = {
     fwsDisplay: ['9.00 – 14.02'],
     fwNote: 'Все версии от 9.00 до 14.02 включительно',
     cond: 'fwNum >= 9.00 && fwNum <= 14.02',
-    url: 'ran/wobkot/index.html'
+    url: 'ran/wobkot/index.html',
+    aliases: [
+      {fw: '9.03',  from: '9.00'},
+      {fw: '9.50',  from: '9.03 → 9.00'},
+      {fw: '10.50', from: '10.00'},
+      {fw: '11.02', from: '11.00'},
+      {fw: '12.50', from: '12.00'},
+      {fw: '13.02', from: '13.00'},
+      {fw: '13.50', from: '13.02 → 13.00'},
+      {fw: '13.52', from: '13.50 → 13.00'},
+      {fw: '14.02', from: '14.00'}
+    ],
+    aliasNote: 'impl_map Proxy ищет офсет вниз по minor до нахождения'
   }
 };
 
@@ -472,8 +514,8 @@ function openChain(key) {
     (ch.aliases ? (
       '<hr class="m-divider">' +
       '<div class="m-section">' +
-        '<div class="m-section-label">Алиасы прошивок</div>' +
-        '<div class="m-alias-note">Нет собственных офсетов — берёт от другой версии</div>' +
+        '<div class="m-section-label">Алиасы офсетов (impl_map Proxy)</div>' +
+        '<div class="m-alias-note">' + (ch.aliasNote || 'Нет собственных офсетов — берёт от другой версии') + '</div>' +
         '<div class="m-alias-list">' +
           ch.aliases.map(function(a) {
             return '<div class="m-alias-row"><span class="m-alias-fw">' + a.fw + '</span><span class="m-alias-arrow">→</span><span class="m-alias-src">' + a.from + '</span></div>';
