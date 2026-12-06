@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html manifest="ps4.appcache?v=32v">
+<html manifest="ps4.appcache?v=32y">
 <head>
     <meta charset="utf-8">
     <title>PS4 ВЗЛОМ — Загрузка</title>
@@ -471,6 +471,14 @@
                         } else {
                             setAnimState('err');
                         }
+                        // Удаляем iframe из DOM через 3 секунды после финального сообщения
+                        // — освобождает heap эксплоит-цепочки (JS-движок, ArrayBuffer'ы и т.д.)
+                        setTimeout(function() {
+                            if (fr && fr.parentNode) {
+                                fr.src = 'about:blank';
+                                fr.parentNode.removeChild(fr);
+                            }
+                        }, 3000);
                     }
                 }
             });
