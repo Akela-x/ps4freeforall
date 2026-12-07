@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html manifest="ps4.appcache?v=32ab">
+<html manifest="ps4.appcache?v=32z">
 <head>
     <meta charset="utf-8">
     <title>PS4 ВЗЛОМ — Загрузка</title>
@@ -370,11 +370,49 @@
             if (_finalShown) return;
             _finalShown = true;
             appendLog('✓ СИСТЕМА ВЗЛОМАНА', 'success');
+            _releaseHostMemory();
         } else if (state === 'err') {
             if (_finalShown) return;
             _finalShown = true;
             appendLog('✕ ОШИБКА — ПЕРЕЗАПУСТИТЕ КОНСОЛЬ', 'error');
+            _releaseHostMemory();
         }
+    }
+
+    // ════════════════════════════════════════════════════════════════════════
+    //  ОСВОБОЖДЕНИЕ ПАМЯТИ ХОСТА после завершения эксплойта
+    //  Вызывается один раз при финальном состоянии (ok или err).
+    //  Iframe НЕ трогается. Только DOM и переменные хост-страницы.
+    // ════════════════════════════════════════════════════════════════════════
+    function _releaseHostMemory() {
+        // 1. Обрезаем лог до последних 20 строк (пользователь видит только конец)
+        try {
+            var output = document.getElementById('log-output');
+            if (output) {
+                var lines = output.children;
+                var keep = 20;
+                while (lines.length > keep) {
+                    output.removeChild(lines[0]);
+                }
+            }
+        } catch(e) {}
+
+        // 2. Удаляем inline <style> (anim-zone уже убран из DOM, keyframes не нужны)
+        try {
+            var sheets = document.styleSheets;
+            for (var i = sheets.length - 1; i >= 0; i--) {
+                try {
+                    var node = sheets[i].ownerNode;
+                    if (node && node.tagName === 'STYLE' && node.parentNode) {
+                        node.parentNode.removeChild(node);
+                    }
+                } catch(e2) {}
+            }
+        } catch(e) {}
+
+        // 3. Очищаем строковые переменные хоста
+        lastMsg = '';
+        _uaFull = '';
     }
 
     // ════════════════════════════════════════════════════════════════════════
@@ -471,13 +509,7 @@
                         } else {
                             setAnimState('err');
                         }
-                        // Освобождаем heap: удаляем iframe после того, как цепочка
-                        // сообщила о завершении (final=ok — GoldHEN подтверждён,
-                        // final=err — эксплойт не удался). Без about:blank и без
-                        // задержки — GoldHEN уже работает в ядре независимо от iframe.
-                        if (fr && fr.parentNode) {
-                            fr.parentNode.removeChild(fr);
-                        }
+
                     }
                 }
             });
