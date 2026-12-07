@@ -397,14 +397,20 @@
             }
         } catch(e) {}
 
-        // 2. Удаляем inline <style> (anim-zone уже убран из DOM, keyframes не нужны)
+        // 2. Удаляем только keyframes из inline <style> (anim-zone убран, они не нужны)
         try {
             var sheets = document.styleSheets;
-            for (var i = sheets.length - 1; i >= 0; i--) {
+            for (var i = 0; i < sheets.length; i++) {
                 try {
                     var node = sheets[i].ownerNode;
-                    if (node && node.tagName === 'STYLE' && node.parentNode) {
-                        node.parentNode.removeChild(node);
+                    if (!node || node.tagName !== 'STYLE') continue;
+                    var rules = sheets[i].cssRules || sheets[i].rules;
+                    if (!rules) continue;
+                    for (var j = rules.length - 1; j >= 0; j--) {
+                        var r = rules[j];
+                        if (r.type === 7 || r.type === 8) { /* CSSKeyframesRule */
+                            try { sheets[i].deleteRule(j); } catch(e3) {}
+                        }
                     }
                 } catch(e2) {}
             }
